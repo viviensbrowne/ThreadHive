@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "5f8f2e1c-7be2-4e4b-9fca-16a8fca3a7d1",
+    "name": "Thread API Endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Threads",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/threads"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Thread By Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/threads/{{threadId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Thread",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"How do I structure Express controllers?\",\n  \"content\": \"I want examples of clean route-controller-service separation.\",\n  \"author\": \"{{authorId}}\",\n  \"subreddit\": \"{{subredditId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/threads"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Thread",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated thread title\",\n  \"content\": \"Updated thread content\",\n  \"upvotes\": 10,\n  \"downvotes\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/threads/{{threadId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Thread",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/threads/{{threadId}}"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "threadId",
+      "value": "6812f0b4c9d8e4a1b2345678"
+    },
+    {
+      "key": "authorId",
+      "value": "6812f0b4c9d8e4a1b2345679"
+    },
+    {
+      "key": "subredditId",
+      "value": "6812f0b4c9d8e4a1b2345680"
+    }
+  ]
+}
